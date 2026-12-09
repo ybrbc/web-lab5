@@ -12,7 +12,7 @@ todo_list: list[Todo] = []
 
 templates = Jinja2Templates(directory="templates/")
 
-@todo_router.get("/", response_model=HTMLResponse)
+@todo_router.get("/", response_class=HTMLResponse)
 async def retrieve_todos(request: Request):
     return templates.TemplateResponse(
         request,
@@ -20,7 +20,7 @@ async def retrieve_todos(request: Request):
         { "todos": todo_list }
     )
 
-@todo_router.get("/{todo_id}", response_model=HTMLResponse)
+@todo_router.get("/{todo_id}", response_class=HTMLResponse)
 async def get_todo(request: Request,
     todo_id: Annotated[int, Path(title="The ID of the todo to retrieve.", gt=0)],
 ):
