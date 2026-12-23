@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block todo_container %}
+<div class="container py-4">
+    <a href="/arxiv/search" class="btn btn-outline-secondary btn-sm mb-3">&larr; Назад к поиску</a>
+
+    {% if paper %}
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title mb-3">{{ paper.title }}</h2>
+                <p class="text-muted mb-2">
+                    <strong>Авторы:</strong>
+                    {{ paper.authors | join(", ") if paper.authors else "Не указаны" }}
+                </p>
+                <p class="text-muted mb-3">
+                    <strong>Дата публикации:</strong> {{ paper.published }}
+                </p>
+                <p class="card-text">{{ paper.summary }}</p>
+                {% if paper.link %}
+                    <a href="{{ paper.link }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        Страница статьи на arXiv.org
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning" role="alert">
+            Статья не найдена.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

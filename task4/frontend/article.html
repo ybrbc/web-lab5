@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Статья arXiv</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/article.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <a class="back-link" href="/">&larr; К результатам поиска</a>
+        <p id="message" class="message" role="status" aria-live="polite">Загрузка статьи...</p>
+
+        <article id="article" class="article-card" hidden>
+            <p class="eyebrow">Статья arXiv</p>
+            <h1 id="article-title"></h1>
+            <dl class="article-meta">
+                <div>
+                    <dt>Авторы</dt>
+                    <dd id="article-authors"></dd>
+                </div>
+                <div>
+                    <dt>Дата публикации</dt>
+                    <dd id="article-date"></dd>
+                </div>
+                <div>
+                    <dt>Страница arXiv</dt>
+                    <dd><a id="article-link" target="_blank" rel="noopener noreferrer"></a></dd>
+                </div>
+            </dl>
+
+            <section class="abstract-section">
+                <h2>Аннотация</h2>
+                <p id="article-summary"></p>
+            </section>
+        </article>
+    </main>
+</body>
+</html>

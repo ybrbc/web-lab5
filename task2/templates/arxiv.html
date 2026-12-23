@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block todo_container %}
+<div class="container py-4">
+    <h2 class="mb-4">Поиск статей на arXiv</h2>
+
+    <form method="get" action="/arxiv/search" class="row g-2 mb-4">
+        <div class="col-md-7">
+            <label for="query" class="form-label visually-hidden">Запрос</label>
+            <input
+                type="text"
+                id="query"
+                name="query"
+                class="form-control"
+                placeholder="Введите слова для поиска (например, electron)"
+                value="{{ query or '' }}"
+                required
+            >
+        </div>
+        <div class="col-md-3">
+            <label for="field" class="form-label visually-hidden">Поле поиска</label>
+            <select id="field" name="field" class="form-select">
+                <option value="ti" {% if field == "ti" %}selected{% endif %}>Заголовок (ti)</option>
+                <option value="au" {% if field == "au" %}selected{% endif %}>Автор (au)</option>
+                <option value="abs" {% if field == "abs" %}selected{% endif %}>Аннотация (abs)</option>
+                <option value="all" {% if field == "all" %}selected{% endif %}>Все поля (all)</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary">Найти</button>
+        </div>
+    </form>
+
+    {% if error %}
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if papers is defined %}
+        {% if papers %}
+            <div class="list-group">
+                {% for paper in papers %}
+                    <div class="list-group-item py-3">
+                        <h5 class="mb-1">
+                            <a href="/arxiv/article?id={{ paper.link | urlencode }}" class="text-decoration-none">
+                                {{ paper.title }}
+                            </a>
+                        </h5>
+                        <p class="mb-1 text-muted">
+                            <strong>Авторы:</strong>
+                            {{ paper.authors | join(", ") if paper.authors else "Не указаны" }}
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 small text-secondary">
+                            <span><strong>Дата публикации:</strong> {{ paper.published }}</span>
+                            {% if paper.link %}
+                                <a href="{{ paper.link }}" target="_blank" rel="noopener noreferrer">
+                                    Открыть на arXiv
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% elif query %}
+            <div class="alert alert-info" role="alert">
+                По запросу «{{ query }}» ничего не найдено.
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

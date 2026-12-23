@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск статей arXiv{% endblock %}
+
+{% block content %}
+<h2 class="h4 mb-3">Поиск по заголовкам статей</h2>
+
+<form method="get" action="/" class="row g-2 mb-4">
+    <div class="col-md-9">
+        <label for="query" class="visually-hidden">Запрос</label>
+        <input
+            type="search"
+            id="query"
+            name="query"
+            class="form-control"
+            placeholder="Например, machine learning"
+            value="{{ query }}"
+            maxlength="200"
+            required
+        >
+    </div>
+    <div class="col-md-3 d-grid">
+        <button type="submit" class="btn btn-primary">Найти статьи</button>
+    </div>
+</form>
+
+{% if error %}
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+{% endif %}
+
+{% if papers is not none %}
+    {% if papers %}
+        <h3 class="h5 mb-3">Найденные статьи ({{ papers | length }})</h3>
+        <div class="list-group">
+            {% for paper in papers %}
+                <article class="list-group-item p-3">
+                    <h4 class="h5 mb-2">
+                        <a href="/article?id={{ paper.link | urlencode }}">
+                            {{ paper.title }}
+                        </a>
+                    </h4>
+                    <p class="mb-1">
+                        <strong>Авторы:</strong>
+                        {{ paper.authors | join(", ") if paper.authors else "Не указаны" }}
+                    </p>
+                    <p class="mb-2">
+                        <strong>Дата публикации:</strong> {{ paper.published or "Не указана" }}
+                    </p>
+                    {% if paper.link %}
+                        <a href="{{ paper.link }}" target="_blank" rel="noopener noreferrer">
+                            Открыть статью на arXiv.org
+                        </a>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% elif not error %}
+        <div class="alert alert-info" role="status">
+            По запросу «{{ query }}» статьи не найдены.
+        </div>
+    {% endif %}
+{% endif %}
+{% endblock %}

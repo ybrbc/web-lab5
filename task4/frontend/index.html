@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Поиск статей arXiv</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/search.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <p class="eyebrow">Научные публикации</p>
+            <h1>Поиск статей arXiv</h1>
+            <p class="description">Поиск научных статей по словам в заголовке.</p>
+        </header>
+
+        <form id="search-form" class="search-form">
+            <label for="query">Поисковый запрос</label>
+            <div class="search-row">
+                <input
+                    id="query"
+                    name="query"
+                    type="search"
+                    placeholder="Например, machine learning"
+                    maxlength="200"
+                    required
+                >
+                <button id="search-button" type="submit">Найти статьи</button>
+            </div>
+        </form>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <section id="results-section" class="results-section" hidden>
+            <div class="results-header">
+                <h2>Результаты поиска</h2>
+                <span id="results-count" class="results-count"></span>
+            </div>
+            <ol id="results-list" class="paper-list"></ol>
+        </section>
+    </main>
+</body>
+</html>

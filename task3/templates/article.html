@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Статья arXiv{% endblock %}
+
+{% block content %}
+<a href="/" class="btn btn-outline-secondary btn-sm mb-3">&larr; К поиску</a>
+
+{% if error %}
+    <div class="alert alert-warning" role="alert">{{ error }}</div>
+{% endif %}
+
+{% if paper %}
+    <article class="card">
+        <div class="card-body">
+            <h2 class="h3 card-title mb-3">{{ paper.title }}</h2>
+            <p class="mb-2">
+                <strong>Авторы:</strong>
+                {{ paper.authors | join(", ") if paper.authors else "Не указаны" }}
+            </p>
+            <p class="mb-3">
+                <strong>Дата публикации:</strong> {{ paper.published or "Не указана" }}
+            </p>
+            {% if paper.link %}
+                <p>
+                    <a href="{{ paper.link }}" target="_blank" rel="noopener noreferrer">
+                        Страница статьи на arXiv.org
+                    </a>
+                </p>
+            {% endif %}
+            <h3 class="h5 mt-4">Аннотация</h3>
+            <p class="mb-0">{{ paper.summary or "Аннотация отсутствует." }}</p>
+        </div>
+    </article>
+{% endif %}
+{% endblock %}
